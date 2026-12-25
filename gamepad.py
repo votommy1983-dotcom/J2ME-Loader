@@ -8,33 +8,33 @@ def sub(pat,new):
     assert n==1,(pat,n)
 
 sub(r'keypad\[KEY_FIRE\] = new VirtualKey\(Canvas\.KEY_FIRE, "F"\);',
-    'keypad[KEY_FIRE] = new VirtualKey(Canvas.KEY_FIRE, "A");')
+    'keypad[KEY_FIRE] = new VirtualKey(Canvas.KEY_FIRE, "OK");')
 
 L='''C SCREEN INT_SOUTHWEST 0
 DOWN_LEFT C EXT_NORTH 0
 DOWN DOWN_LEFT EXT_EAST 1
 DOWN_RIGHT DOWN EXT_EAST 0
 LEFT DOWN_LEFT EXT_NORTH 1
+FIRE LEFT EXT_EAST 1
 RIGHT DOWN_RIGHT EXT_NORTH 1
 UP_LEFT LEFT EXT_NORTH 0
 UP UP_LEFT EXT_EAST 1
 UP_RIGHT UP EXT_EAST 0
 SOFT_LEFT UP_LEFT EXT_NORTH 1
 D SCREEN INT_SOUTHEAST 0
-NUM6 D EXT_NORTH 0
-FIRE NUM6 EXT_WEST 1
-NUM5 NUM6 EXT_NORTH 1
-NUM2 FIRE EXT_NORTH 0
-NUM1 NUM2 EXT_WEST 1
-NUM3 NUM2 EXT_NORTH 1
-NUM7 NUM1 EXT_NORTH 1
-NUM9 NUM5 EXT_NORTH 1
-SOFT_RIGHT NUM9 EXT_NORTH 1
-NUM0 SCREEN INT_SOUTH 1
+NUM9 D EXT_NORTH 1
+NUM8 NUM9 EXT_WEST 1
+NUM7 NUM8 EXT_WEST 1
+NUM6 NUM9 EXT_NORTH 1
+NUM5 NUM8 EXT_NORTH 1
+NUM4 NUM7 EXT_NORTH 1
+NUM3 NUM6 EXT_NORTH 1
+NUM2 NUM5 EXT_NORTH 1
+NUM1 NUM4 EXT_NORTH 1
+NUM0 NUM1 EXT_NORTH 1
 STAR NUM0 EXT_WEST 1
 POUND NUM0 EXT_EAST 1
-NUM4 SCREEN INT_NORTH 0
-NUM8 SCREEN INT_NORTH 0
+SOFT_RIGHT NUM3 EXT_NORTH 1
 A SCREEN INT_NORTH 0
 B SCREEN INT_NORTH 0
 MENU SCREEN INT_NORTH 0'''
@@ -46,10 +46,11 @@ for line in L.split('\n'):
 sub(r'default:\s*Arrays\.fill\(keyScales, 1\.0f\);.*?(?=case TYPE_ARR_NUM:)',code+'break;\n')
 
 paint=r'''void paint(CanvasWrapper g) {
-int a = (opaque || layoutEditMode != LAYOUT_EOF ? 0xFF : settings.vkAlpha) << 24;
+int a = 0xFF << 24;
 boolean arrow = label.charAt(0) >= '\u2190' && label.charAt(0) <= '\u2199';
-int face = "A".equals(label) ? 0x1E8E3E : "5".equals(label) ? 0xC5221F
- : "1".equals(label) ? 0x1967D2 : "3".equals(label) ? 0xB77900 : 0x2B2D35;
+int face = "OK".equals(label) ? 0x1E8E3E : "5".equals(label) ? 0xC5221F
+ : "1".equals(label) || "3".equals(label) ? 0x1967D2
+ : "7".equals(label) || "9".equals(label) ? 0xB06000 : 0x2B2D35;
 float d = Math.min(rect.width(), rect.height()) * 0.09f;
 float dx = 0, dy = 0;
 if (selected) {
@@ -75,4 +76,4 @@ else { g.fillArc(top, 0, 360); g.drawArc(top, 0, 360); }
 g.drawString(label, top.centerX(), top.centerY());
 }'''
 sub(r'void paint\(CanvasWrapper g\) \{\s*int bgColor;.*?g\.drawString\(label, rect\.centerX\(\), rect\.centerY\(\)\);\s*\}',paint)
-open(p,'w',encoding='utf-8').write(s)
+open(p,'w',encoding='utf-8').write(s) 
